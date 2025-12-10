@@ -64,4 +64,27 @@ for item in s:
         except:
             pass
 
+
 m.save("meteorites.html")
+
+from folium.plugins import HeatMap
+
+
+m_heat = folium.Map(location=[20, 0], zoom_start=2)
+
+heat = []
+
+for item in s:
+    if item.get('lat') and item.get('long'):
+        try:
+            lat = float(item['lat'])
+            lon = float(item['long'])
+            if not np.isnan(lat) and not np.isnan(lon):
+                heat.append([lat, lon])
+        except:
+            pass
+
+HeatMap(heat, radius=8, blur=10, max_zoom=1).add_to(m_heat)
+m_heat.save("meteorites_heatmap.html")
+
+print("meteorites_heatmap.html")
